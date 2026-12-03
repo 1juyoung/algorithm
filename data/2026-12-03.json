@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-03",
+  "problems": [
+    {
+      "slug": "2026-12-03-boj-10870",
+      "date": "2026-12-03",
+      "title": "피보나치 수 5",
+      "tier": "Bronze II",
+      "number": "10870",
+      "link": "https://acmicpc.net/problem/10870",
+      "site": "백준",
+      "language": "Python",
+      "categories": "구현, 수학",
+      "performance": "메모리: 13728 KB, 시간: 32 ms, 언어: Python 3",
+      "code": "def fibo(n):\n    if n == 0:\n        return 0\n    if n == 1:\n        return 1\n\n    return fibo(n-2) + fibo(n-1)\n\nnum = int(input())\nprint(fibo(num))",
+      "code_ext": ".py",
+      "folder": "Python/백준/Bronze/10870. 피보나치 수 5",
+      "analysis": {
+        "problem_summary": "0부터 20까지의 정수 n이 주어질 때, n번째 피보나치 수를 구하는 문제야.",
+        "intended_approach": "이 문제는 반복문이나 DP를 이용해 작은 수부터 차례대로 구하거나, 문제의 입력 범위가 N <= 20으로 매우 작기 때문에 재귀함수로도 충분히 풀 수 있는 문제야.",
+        "approach_match": true,
+        "verdict": "최선",
+        "my_time": "O(2^N)",
+        "best_time": "O(N)",
+        "my_space": "O(N)",
+        "best_space": "O(1)",
+        "complexity_note": "입력값 N이 최대 20으로 매우 작아서 최악의 재귀 방식인 O(2^N) 연산을 하더라도 2의 20제곱은 약 100만 번이라 제한 시간 내에 충분히 통과해.",
+        "summary": "맞아, 재귀함수를 활용해 정의 그대로 피보나치 수를 잘 구현했어.",
+        "good_points": [
+          "피보나치 수의 정의인 F(n) = F(n-1) + F(n-2)를 재귀로 정확하게 표현했어.",
+          "기저 조건(n이 0일 때와 1일 때)을 빼먹지 않고 잘 처리했어."
+        ],
+        "comments": [],
+        "weaknesses": [],
+        "better_summary": "",
+        "better_code": ""
+      }
+    }
+  ]
+}

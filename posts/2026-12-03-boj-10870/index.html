@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3f4ef">
+<title>백준 10870 피보나치 수 5 · 1juyoung의 알고리즘 노트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="../../"><span class="prompt">&gt;</span> 1juyoung/algo-notes</a>
+    <a class="header-link" href="https://github.com/1juyoung/algorithm" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</header>
+<main class="container post">
+  <a class="back" href="../../">← 목록으로</a>
+  <p class="post-meta">2026-12-03 · 백준 10870 · Bronze II</p>
+  <h1>피보나치 수 5</h1>
+  <p class="summary">0부터 20까지의 정수 n이 주어질 때, n번째 피보나치 수를 구하는 문제야.</p>
+  <a class="ext" href="https://acmicpc.net/problem/10870" target="_blank" rel="noopener">문제 보러 가기 ↗</a>
+  <div class="approach"><span class="label">푸는 방법</span><p>이 문제는 반복문이나 DP를 이용해 작은 수부터 차례대로 구하거나, 문제의 입력 범위가 N &lt;= 20으로 매우 작기 때문에 재귀함수로도 충분히 풀 수 있는 문제야.</p></div>
+  <section><h2>내 풀이</h2><div class="code-card"><div class="code-head"><span>my solution</span><span>python</span></div><div class="hl"><pre><span></span><code><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">fibo</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<span class="linenos"> 2</span>    <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<span class="linenos"> 3</span>        <span class="k">return</span> <span class="mi">0</span>
+<span class="linenos"> 4</span>    <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+<span class="linenos"> 5</span>        <span class="k">return</span> <span class="mi">1</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span>    <span class="k">return</span> <span class="n">fibo</span><span class="p">(</span><span class="n">n</span><span class="o">-</span><span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="n">fibo</span><span class="p">(</span><span class="n">n</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+<span class="linenos"> 8</span>
+<span class="linenos"> 9</span><span class="n">num</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">())</span>
+<span class="linenos">10</span><span class="nb">print</span><span class="p">(</span><span class="n">fibo</span><span class="p">(</span><span class="n">num</span><span class="p">))</span>
+</code></pre></div>
+</div></section>
+  <section class="judge ok"><div class="judge-head"><h2>내 풀이는?</h2><span class="judge-mark ok">✓ 방향 맞음</span></div><p>맞아, 재귀함수를 활용해 정의 그대로 피보나치 수를 잘 구현했어.</p></section>
+  <section class="card cx-card">
+    <div class="cx-head"><span class="label">시간 복잡도</span>
+      <span class="badge best">최선</span></div>
+    <div class="cx-big"><mark>O(2^N)</mark></div>
+    <div class="space"><div><span class="label">내 공간</span><code>O(N)</code></div><div><span class="label">최선 공간</span><code>O(1)</code></div></div>
+    <p>입력값 N이 최대 20으로 매우 작아서 최악의 재귀 방식인 O(2^N) 연산을 하더라도 2의 20제곱은 약 100만 번이라 제한 시간 내에 충분히 통과해.</p>
+  </section>
+  <div class="two-col"><section><h2>잘한 점</h2><ul class="plus"><li>피보나치 수의 정의인 F(n) = F(n-1) + F(n-2)를 재귀로 정확하게 표현했어.</li><li>기저 조건(n이 0일 때와 1일 때)을 빼먹지 않고 잘 처리했어.</li></ul></section><section><h2>코멘트</h2><p class=muted>고칠 점이 없어.</p></section></div>
+  
+  
+</main>
+<footer class="site-footer"><div class="container">매일 자정, 그날 푼 풀이를 자동으로 분석해서 올려요.</div></footer>
+</body>
+</html>
