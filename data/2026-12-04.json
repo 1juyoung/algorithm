@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-04",
+  "problems": [
+    {
+      "slug": "2026-12-04-boj-4779",
+      "date": "2026-12-04",
+      "title": "칸토어 집합",
+      "tier": "Silver III",
+      "number": "4779",
+      "link": "https://acmicpc.net/problem/4779",
+      "site": "백준",
+      "language": "Python",
+      "categories": "분할 정복, 재귀",
+      "performance": "메모리: 19340 KB, 시간: 139 ms, 언어: Python 3",
+      "code": "def can(lst, start, length):\n    if length == 1:\n        return 1\n\n    num = length // 3\n\n    for i in range(num):\n        lst[start + num + i] = ' '\n\n    can(lst, start, num)\n\n    can(lst, start + num + num, num)\n    \nimport sys\n    \nnums = list(map(int, sys.stdin.read().split()))\n\nfor idx, i in enumerate(nums):\n    w = '-'\n\n    lst = []\n\n    answer = ''\n\n    answer = w * (3 ** i)\n\n    lst = list(answer)\n\n    can(lst, 0, len(lst))\n\n    print(\"\".join(lst))",
+      "code_ext": ".py",
+      "folder": "Python/백준/Silver/4779. 칸토어 집합",
+      "analysis": {
+        "problem_summary": "N(0 ≤ N ≤ 12)이 주어졌을 때, 길이가 3^N인 선에서 재귀적으로 가운데 1/3을 공백으로 바꾼 칸토어 집합을 출력하는 문제야.",
+        "intended_approach": "이 문제는 분할 정복 재귀를 이용해 'N단계 = (N-1단계) + 공백 + (N-1단계)' 형태로 문자열을 합성해서 푸는 문제야.",
+        "approach_match": true,
+        "verdict": "더 쉬운 풀이 있음",
+        "my_time": "O(3^N)",
+        "best_time": "O(3^N)",
+        "my_space": "O(3^N)",
+        "best_space": "O(N)",
+        "complexity_note": "길이가 3^N인 리스트의 가운데 영역을 재귀적으로 공백 대입하므로 시간 복잡도는 O(3^N)이야. N=12일 때 약 53만 번 연산하므로 시간 내에 충분히 수행돼.",
+        "summary": "맞아, 분할 정복과 재귀를 사용해 리스트를 만들고 인덱스를 찾아가며 공백으로 바꾸는 방식으로 풀었어.",
+        "good_points": [
+          "sys.stdin.read().split()으로 여러 줄의 입력(EOF)을 깔끔하게 잘 처리했어.",
+          "재귀 호출의 기저 조건(length == 1)과 3등분 인덱스 계산을 정확하게 구현했어."
+        ],
+        "comments": [
+          {
+            "title": "문자열 합성 방식 활용하기",
+            "body": "리스트를 미리 만들고 인덱스로 값을 바꾸기보다, cantor(n-1) 결과를 양옆에 두고 가운데 공백을 더해 반환하면 훨씬 간결해져."
+          },
+          {
+            "title": "루프 내 불필요한 변수 선언 정리",
+            "body": "w, lst, answer 등 루프마다 새로 선언되거나 덮어씌워지는 불필요한 코드들이 많아 코드가 산만해 보여."
+          }
+        ],
+        "weaknesses": [
+          {
+            "tag": "구현 · 시뮬레이션",
+            "reason": "문자열 재귀 합성이라는 단순한 규칙이 있는데도 리스트 인덱스를 일일이 수정하는 복잡한 방식으로 구현했어."
+          }
+        ],
+        "better_summary": "칸토어 집합은 N단계의 모양이 'cantor(N-1) + 공백(3^(N-1)개) + cantor(N-1)'이라는 점을 이용해 재귀 함수 하나로 깔끔하게 합성할 수 있어.",
+        "better_code": "import sys\n\ndef cantor(n):\n    if n == 0:\n        return '-'\n    prev = cantor(n - 1)\n    return prev + ' ' * (3 ** (n - 1)) + prev\n\nnums = list(map(int, sys.stdin.read().split()))\nfor n in nums:\n    print(cantor(n))"
+      }
+    },
+    {
+      "slug": "2026-12-04-boj-2447",
+      "date": "2026-12-04",
+      "title": "별 찍기 - 10",
+      "tier": "Gold V",
+      "number": "2447",
+      "link": "https://acmicpc.net/problem/2447",
+      "site": "백준",
+      "language": "Python",
+      "categories": "분할 정복, 재귀",
+      "performance": "메모리: 50312 KB, 시간: 579 ms, 언어: Python 3",
+      "code": "def star(lst, row, col, length):\n    if length == 1:\n        return\n\n    x = length // 3\n\n    for i in range(x):\n        for j in range(x):\n            lst[row + x + i][col + x + j] = \" \"\n\n    star(lst, row + x + x, col + x + x, x)\n    star(lst, row + x + x, col, x)\n    star(lst, row + x + x, col + x, x)\n    star(lst, row + x, col, x)\n    star(lst, row, col + x + x, x)\n    star(lst, row + x, col + x + x, x)\n    star(lst, row, col + x, x)\n    star(lst, row, col, x)\n\nn = int(input())\n\nw = '*'\nword = w * n\nstarLst = []\n\nfor i in range(n):\n    starLst.append(list(word))\n\nstar(starLst, 0, 0, n)\n\nfor line in starLst:\n    print(\"\".join(line))",
+      "code_ext": ".py",
+      "folder": "Python/백준/Gold/2447. 별 찍기 － 10",
+      "analysis": {
+        "problem_summary": "N x N 크기의 별 패턴에서 가운데 N/3 x N/3 영역을 공백으로 채우는 재귀적 프랙탈 패턴을 출력하는 문제 (N <= 2187).",
+        "intended_approach": "이 문제는 재귀를 이용해 N/3 크기의 패턴을 구한 뒤, 상단/중단/하단의 3개 블록으로 조합하여 N 크기 패턴을 만드는 방식으로 푸는 문제야.",
+        "approach_match": false,
+        "verdict": "개선 가능",
+        "my_time": "O(N^2)",
+        "best_time": "O(N^2)",
+        "my_space": "O(N^2)",
+        "best_space": "O(N^2)",
+        "complexity_note": "재귀 호출 시마다 가운데 (N/3)x(N/3) 영역을 공백으로 바꾸면서 8개 구역에 대해 재귀를 진행하므로 시간 복잡도는 O(N^2)이야. N=2187일 때 약 480만 번 연산이 발생해서 시간 내에 통과할 수 있어.",
+        "summary": "하지만 너는 전체를 별로 채운 2차원 리스트를 만들어두고, 8개의 서브 그리드로 내려가며 공백으로 덮어쓰는 재귀 방식으로 풀었어.",
+        "good_points": [
+          "2차원 배열을 생성해 가운데 영역을 공백으로 채우는 아이디어를 직관적으로 잘 구현했어.",
+          "기저 조건(length == 1)을 잘 설정해서 재귀를 적절히 종료시켰어."
+        ],
+        "comments": [
+          {
+            "title": "불필요한 8번의 중복 재귀 호출",
+            "body": "N/3 크기 패턴의 모양은 8개 구역 모두 동일한데 8번이나 개별 재귀를 호출하고 있어. N/3 패턴 결과 하나만 구해와서 재사용하면 실행 시간을 획기적으로 줄일 수 있어."
+          },
+          {
+            "title": "2차원 리스트 원소 수정 방식",
+            "body": "전체 2차원 배열을 만든 뒤 일일이 문자를 수정하는 방식보다, 문자열 리스트를 3줄 구역별로 합성해나가는 방식이 파이썬에서는 훨씬 효율적이고 간결해."
+          }
+        ],
+        "weaknesses": [
+          {
+            "tag": "재귀 · 백트래킹",
+            "reason": "하위 문제(N/3 패턴)의 결과를 재사용하지 않고 8번씩 반복하여 재귀 호출을 수행하는 바람에 연산량이 불필요하게 늘어났어."
+          }
+        ],
+        "better_summary": "N/3 크기의 패턴 리스트를 단 1번만 재귀로 구한 뒤, '상단(패턴 3개 연속)', '중단(패턴 + 공백 + 패턴)', '하단(패턴 3개 연속)'으로 3개 블록을 만들어 합치는 방식을 사용하면 코드가 훨씬 깔끔하고 속도도 수십 배 빨라져.",
+        "better_code": "import sys\n\ndef draw_star(n):\n    if n == 1:\n        return [\"*\"]\n    \n    stars = draw_star(n // 3)\n    result = []\n    \n    for s in stars:\n        result.append(s * 3)\n    for s in stars:\n        result.append(s + \" \" * (n // 3) + s)\n    for s in stars:\n        result.append(s * 3)\n        \n    return result\n\nn = int(sys.stdin.readline())\nprint(\"\\n\".join(draw_star(n)))"
+      }
+    }
+  ]
+}

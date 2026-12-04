@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3f4ef">
+<title>백준 4779 칸토어 집합 · 1juyoung의 알고리즘 노트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="../../"><span class="prompt">&gt;</span> 1juyoung/algo-notes</a>
+    <a class="header-link" href="https://github.com/1juyoung/algorithm" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</header>
+<main class="container post">
+  <a class="back" href="../../">← 목록으로</a>
+  <p class="post-meta">2026-12-04 · 백준 4779 · Silver III</p>
+  <h1>칸토어 집합</h1>
+  <p class="summary">N(0 ≤ N ≤ 12)이 주어졌을 때, 길이가 3^N인 선에서 재귀적으로 가운데 1/3을 공백으로 바꾼 칸토어 집합을 출력하는 문제야.</p>
+  <a class="ext" href="https://acmicpc.net/problem/4779" target="_blank" rel="noopener">문제 보러 가기 ↗</a>
+  <div class="approach"><span class="label">푸는 방법</span><p>이 문제는 분할 정복 재귀를 이용해 &#x27;N단계 = (N-1단계) + 공백 + (N-1단계)&#x27; 형태로 문자열을 합성해서 푸는 문제야.</p></div>
+  <section><h2>내 풀이</h2><div class="code-card"><div class="code-head"><span>my solution</span><span>python</span></div><div class="hl"><pre><span></span><code><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">can</span><span class="p">(</span><span class="n">lst</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">length</span><span class="p">):</span>
+<span class="linenos"> 2</span>    <span class="k">if</span> <span class="n">length</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+<span class="linenos"> 3</span>        <span class="k">return</span> <span class="mi">1</span>
+<span class="linenos"> 4</span>
+<span class="linenos"> 5</span>    <span class="n">num</span> <span class="o">=</span> <span class="n">length</span> <span class="o">//</span> <span class="mi">3</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span>    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">num</span><span class="p">):</span>
+<span class="linenos"> 8</span>        <span class="n">lst</span><span class="p">[</span><span class="n">start</span> <span class="o">+</span> <span class="n">num</span> <span class="o">+</span> <span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="s1">' '</span>
+<span class="linenos"> 9</span>
+<span class="linenos">10</span>    <span class="n">can</span><span class="p">(</span><span class="n">lst</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">num</span><span class="p">)</span>
+<span class="linenos">11</span>
+<span class="linenos">12</span>    <span class="n">can</span><span class="p">(</span><span class="n">lst</span><span class="p">,</span> <span class="n">start</span> <span class="o">+</span> <span class="n">num</span> <span class="o">+</span> <span class="n">num</span><span class="p">,</span> <span class="n">num</span><span class="p">)</span>
+<span class="linenos">13</span>    
+<span class="linenos">14</span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="linenos">15</span>    
+<span class="linenos">16</span><span class="n">nums</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">stdin</span><span class="o">.</span><span class="n">read</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">()))</span>
+<span class="linenos">17</span>
+<span class="linenos">18</span><span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">nums</span><span class="p">):</span>
+<span class="linenos">19</span>    <span class="n">w</span> <span class="o">=</span> <span class="s1">'-'</span>
+<span class="linenos">20</span>
+<span class="linenos">21</span>    <span class="n">lst</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="linenos">22</span>
+<span class="linenos">23</span>    <span class="n">answer</span> <span class="o">=</span> <span class="s1">''</span>
+<span class="linenos">24</span>
+<span class="linenos">25</span>    <span class="n">answer</span> <span class="o">=</span> <span class="n">w</span> <span class="o">*</span> <span class="p">(</span><span class="mi">3</span> <span class="o">**</span> <span class="n">i</span><span class="p">)</span>
+<span class="linenos">26</span>
+<span class="linenos">27</span>    <span class="n">lst</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">answer</span><span class="p">)</span>
+<span class="linenos">28</span>
+<span class="linenos">29</span>    <span class="n">can</span><span class="p">(</span><span class="n">lst</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">lst</span><span class="p">))</span>
+<span class="linenos">30</span>
+<span class="linenos">31</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lst</span><span class="p">))</span>
+</code></pre></div>
+</div></section>
+  <section class="judge ok"><div class="judge-head"><h2>내 풀이는?</h2><span class="judge-mark ok">✓ 방향 맞음</span></div><p>맞아, 분할 정복과 재귀를 사용해 리스트를 만들고 인덱스를 찾아가며 공백으로 바꾸는 방식으로 풀었어.</p></section>
+  <section class="card cx-card">
+    <div class="cx-head"><span class="label">시간 복잡도</span>
+      <span class="badge warn">더 쉬운 풀이 있음</span></div>
+    <div class="cx-big"><mark>O(3^N)</mark></div>
+    <div class="space"><div><span class="label">내 공간</span><code>O(3^N)</code></div><div><span class="label">최선 공간</span><code>O(N)</code></div></div>
+    <p>길이가 3^N인 리스트의 가운데 영역을 재귀적으로 공백 대입하므로 시간 복잡도는 O(3^N)이야. N=12일 때 약 53만 번 연산하므로 시간 내에 충분히 수행돼.</p>
+  </section>
+  <div class="two-col"><section><h2>잘한 점</h2><ul class="plus"><li>sys.stdin.read().split()으로 여러 줄의 입력(EOF)을 깔끔하게 잘 처리했어.</li><li>재귀 호출의 기저 조건(length == 1)과 3등분 인덱스 계산을 정확하게 구현했어.</li></ul></section><section><h2>코멘트</h2><div class="comment"><strong>문자열 합성 방식 활용하기</strong><p>리스트를 미리 만들고 인덱스로 값을 바꾸기보다, cantor(n-1) 결과를 양옆에 두고 가운데 공백을 더해 반환하면 훨씬 간결해져.</p></div><div class="comment"><strong>루프 내 불필요한 변수 선언 정리</strong><p>w, lst, answer 등 루프마다 새로 선언되거나 덮어씌워지는 불필요한 코드들이 많아 코드가 산만해 보여.</p></div></section></div>
+  <section><h2>이 문제에서 드러난 약점</h2><div class="card weak-table"><div class="weak-row"><span class="weak-tag">구현 · 시뮬레이션</span><span>문자열 재귀 합성이라는 단순한 규칙이 있는데도 리스트 인덱스를 일일이 수정하는 복잡한 방식으로 구현했어.</span></div></div></section>
+  <section><h2>더 나은 풀이</h2><p>칸토어 집합은 N단계의 모양이 &#x27;cantor(N-1) + 공백(3^(N-1)개) + cantor(N-1)&#x27;이라는 점을 이용해 재귀 함수 하나로 깔끔하게 합성할 수 있어.</p><div class="code-card"><div class="code-head"><span>better · O(3^N)</span><span>python</span></div><div class="hl"><pre><span></span><code><span class="linenos"> 1</span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="linenos"> 2</span>
+<span class="linenos"> 3</span><span class="k">def</span><span class="w"> </span><span class="nf">cantor</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<span class="linenos"> 4</span>    <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<span class="linenos"> 5</span>        <span class="k">return</span> <span class="s1">'-'</span>
+<span class="linenos"> 6</span>    <span class="n">prev</span> <span class="o">=</span> <span class="n">cantor</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+<span class="linenos"> 7</span>    <span class="k">return</span> <span class="n">prev</span> <span class="o">+</span> <span class="s1">' '</span> <span class="o">*</span> <span class="p">(</span><span class="mi">3</span> <span class="o">**</span> <span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span> <span class="o">+</span> <span class="n">prev</span>
+<span class="linenos"> 8</span>
+<span class="linenos"> 9</span><span class="n">nums</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">stdin</span><span class="o">.</span><span class="n">read</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">()))</span>
+<span class="linenos">10</span><span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">nums</span><span class="p">:</span>
+<span class="linenos">11</span>    <span class="nb">print</span><span class="p">(</span><span class="n">cantor</span><span class="p">(</span><span class="n">n</span><span class="p">))</span>
+</code></pre></div>
+</div></section>
+</main>
+<footer class="site-footer"><div class="container">매일 자정, 그날 푼 풀이를 자동으로 분석해서 올려요.</div></footer>
+</body>
+</html>

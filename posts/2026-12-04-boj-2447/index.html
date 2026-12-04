@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3f4ef">
+<title>백준 2447 별 찍기 - 10 · 1juyoung의 알고리즘 노트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="../../"><span class="prompt">&gt;</span> 1juyoung/algo-notes</a>
+    <a class="header-link" href="https://github.com/1juyoung/algorithm" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</header>
+<main class="container post">
+  <a class="back" href="../../">← 목록으로</a>
+  <p class="post-meta">2026-12-04 · 백준 2447 · Gold V</p>
+  <h1>별 찍기 - 10</h1>
+  <p class="summary">N x N 크기의 별 패턴에서 가운데 N/3 x N/3 영역을 공백으로 채우는 재귀적 프랙탈 패턴을 출력하는 문제 (N &lt;= 2187).</p>
+  <a class="ext" href="https://acmicpc.net/problem/2447" target="_blank" rel="noopener">문제 보러 가기 ↗</a>
+  <div class="approach"><span class="label">푸는 방법</span><p>이 문제는 재귀를 이용해 N/3 크기의 패턴을 구한 뒤, 상단/중단/하단의 3개 블록으로 조합하여 N 크기 패턴을 만드는 방식으로 푸는 문제야.</p></div>
+  <section><h2>내 풀이</h2><div class="code-card"><div class="code-head"><span>my solution</span><span>python</span></div><div class="hl"><pre><span></span><code><span class="linenos"> 1</span><span class="k">def</span><span class="w"> </span><span class="nf">star</span><span class="p">(</span><span class="n">lst</span><span class="p">,</span> <span class="n">row</span><span class="p">,</span> <span class="n">col</span><span class="p">,</span> <span class="n">length</span><span class="p">):</span>
+<span class="linenos"> 2</span>    <span class="k">if</span> <span class="n">length</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+<span class="linenos"> 3</span>        <span class="k">return</span>
+<span class="linenos"> 4</span>
+<span class="linenos"> 5</span>    <span class="n">x</span> <span class="o">=</span> <span class="n">length</span> <span class="o">//</span> <span class="mi">3</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span>    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+<span class="linenos"> 8</span>        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+<span class="linenos"> 9</span>            <span class="n">lst</span><span class="p">[</span><span class="n">row</span> <span class="o">+</span> <span class="n">x</span> <span class="o">+</span> <span class="n">i</span><span class="p">][</span><span class="n">col</span> <span class="o">+</span> <span class="n">x</span> <span class="o">+</span> <span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="s2">" "</span>
+<span class="linenos">10</span>
+<span class="linenos">11</span>    <span class="n">star</span><span class="p">(</span><span class="n">lst</span><span class="p">,</span> <span class="n">row</span> <span class="o">+</span> <span class="n">x</span> <span class="o">+</span> <span class="n">x</span><span class="p">,</span> <span class="n">col</span> <span class="o">+</span> <span class="n">x</span> <span class="o">+</span> <span class="n">x</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+<span class="linenos">12</span>    <span class="n">star</span><span class="p">(</span><span class="n">lst</span><span class="p">,</span> <span class="n">row</span> <span class="o">+</span> <span class="n">x</span> <span class="o">+</span> <span class="n">x</span><span class="p">,</span> <span class="n">col</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+<span class="linenos">13</span>    <span class="n">star</span><span class="p">(</span><span class="n">lst</span><span class="p">,</span> <span class="n">row</span> <span class="o">+</span> <span class="n">x</span> <span class="o">+</span> <span class="n">x</span><span class="p">,</span> <span class="n">col</span> <span class="o">+</span> <span class="n">x</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+<span class="linenos">14</span>    <span class="n">star</span><span class="p">(</span><span class="n">lst</span><span class="p">,</span> <span class="n">row</span> <span class="o">+</span> <span class="n">x</span><span class="p">,</span> <span class="n">col</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+<span class="linenos">15</span>    <span class="n">star</span><span class="p">(</span><span class="n">lst</span><span class="p">,</span> <span class="n">row</span><span class="p">,</span> <span class="n">col</span> <span class="o">+</span> <span class="n">x</span> <span class="o">+</span> <span class="n">x</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+<span class="linenos">16</span>    <span class="n">star</span><span class="p">(</span><span class="n">lst</span><span class="p">,</span> <span class="n">row</span> <span class="o">+</span> <span class="n">x</span><span class="p">,</span> <span class="n">col</span> <span class="o">+</span> <span class="n">x</span> <span class="o">+</span> <span class="n">x</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+<span class="linenos">17</span>    <span class="n">star</span><span class="p">(</span><span class="n">lst</span><span class="p">,</span> <span class="n">row</span><span class="p">,</span> <span class="n">col</span> <span class="o">+</span> <span class="n">x</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+<span class="linenos">18</span>    <span class="n">star</span><span class="p">(</span><span class="n">lst</span><span class="p">,</span> <span class="n">row</span><span class="p">,</span> <span class="n">col</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span>
+<span class="linenos">19</span>
+<span class="linenos">20</span><span class="n">n</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">())</span>
+<span class="linenos">21</span>
+<span class="linenos">22</span><span class="n">w</span> <span class="o">=</span> <span class="s1">'*'</span>
+<span class="linenos">23</span><span class="n">word</span> <span class="o">=</span> <span class="n">w</span> <span class="o">*</span> <span class="n">n</span>
+<span class="linenos">24</span><span class="n">starLst</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="linenos">25</span>
+<span class="linenos">26</span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<span class="linenos">27</span>    <span class="n">starLst</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">word</span><span class="p">))</span>
+<span class="linenos">28</span>
+<span class="linenos">29</span><span class="n">star</span><span class="p">(</span><span class="n">starLst</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+<span class="linenos">30</span>
+<span class="linenos">31</span><span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">starLst</span><span class="p">:</span>
+<span class="linenos">32</span>    <span class="nb">print</span><span class="p">(</span><span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">line</span><span class="p">))</span>
+</code></pre></div>
+</div></section>
+  <section class="judge no"><div class="judge-head"><h2>내 풀이는?</h2><span class="judge-mark no">✕ 다른 방식</span></div><p>하지만 너는 전체를 별로 채운 2차원 리스트를 만들어두고, 8개의 서브 그리드로 내려가며 공백으로 덮어쓰는 재귀 방식으로 풀었어.</p></section>
+  <section class="card cx-card">
+    <div class="cx-head"><span class="label">시간 복잡도</span>
+      <span class="badge warn">개선 가능</span></div>
+    <div class="cx-big"><mark>O(N^2)</mark></div>
+    <div class="space"><div><span class="label">내 공간</span><code>O(N^2)</code></div><div><span class="label">최선 공간</span><code>O(N^2)</code></div></div>
+    <p>재귀 호출 시마다 가운데 (N/3)x(N/3) 영역을 공백으로 바꾸면서 8개 구역에 대해 재귀를 진행하므로 시간 복잡도는 O(N^2)이야. N=2187일 때 약 480만 번 연산이 발생해서 시간 내에 통과할 수 있어.</p>
+  </section>
+  <div class="two-col"><section><h2>잘한 점</h2><ul class="plus"><li>2차원 배열을 생성해 가운데 영역을 공백으로 채우는 아이디어를 직관적으로 잘 구현했어.</li><li>기저 조건(length == 1)을 잘 설정해서 재귀를 적절히 종료시켰어.</li></ul></section><section><h2>코멘트</h2><div class="comment"><strong>불필요한 8번의 중복 재귀 호출</strong><p>N/3 크기 패턴의 모양은 8개 구역 모두 동일한데 8번이나 개별 재귀를 호출하고 있어. N/3 패턴 결과 하나만 구해와서 재사용하면 실행 시간을 획기적으로 줄일 수 있어.</p></div><div class="comment"><strong>2차원 리스트 원소 수정 방식</strong><p>전체 2차원 배열을 만든 뒤 일일이 문자를 수정하는 방식보다, 문자열 리스트를 3줄 구역별로 합성해나가는 방식이 파이썬에서는 훨씬 효율적이고 간결해.</p></div></section></div>
+  <section><h2>이 문제에서 드러난 약점</h2><div class="card weak-table"><div class="weak-row"><span class="weak-tag">재귀 · 백트래킹</span><span>하위 문제(N/3 패턴)의 결과를 재사용하지 않고 8번씩 반복하여 재귀 호출을 수행하는 바람에 연산량이 불필요하게 늘어났어.</span></div></div></section>
+  <section><h2>더 나은 풀이</h2><p>N/3 크기의 패턴 리스트를 단 1번만 재귀로 구한 뒤, &#x27;상단(패턴 3개 연속)&#x27;, &#x27;중단(패턴 + 공백 + 패턴)&#x27;, &#x27;하단(패턴 3개 연속)&#x27;으로 3개 블록을 만들어 합치는 방식을 사용하면 코드가 훨씬 깔끔하고 속도도 수십 배 빨라져.</p><div class="code-card"><div class="code-head"><span>better · O(N^2)</span><span>python</span></div><div class="hl"><pre><span></span><code><span class="linenos"> 1</span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="linenos"> 2</span>
+<span class="linenos"> 3</span><span class="k">def</span><span class="w"> </span><span class="nf">draw_star</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<span class="linenos"> 4</span>    <span class="k">if</span> <span class="n">n</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+<span class="linenos"> 5</span>        <span class="k">return</span> <span class="p">[</span><span class="s2">"*"</span><span class="p">]</span>
+<span class="linenos"> 6</span>    
+<span class="linenos"> 7</span>    <span class="n">stars</span> <span class="o">=</span> <span class="n">draw_star</span><span class="p">(</span><span class="n">n</span> <span class="o">//</span> <span class="mi">3</span><span class="p">)</span>
+<span class="linenos"> 8</span>    <span class="n">result</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="linenos"> 9</span>    
+<span class="linenos">10</span>    <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">stars</span><span class="p">:</span>
+<span class="linenos">11</span>        <span class="n">result</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">s</span> <span class="o">*</span> <span class="mi">3</span><span class="p">)</span>
+<span class="linenos">12</span>    <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">stars</span><span class="p">:</span>
+<span class="linenos">13</span>        <span class="n">result</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">s</span> <span class="o">+</span> <span class="s2">" "</span> <span class="o">*</span> <span class="p">(</span><span class="n">n</span> <span class="o">//</span> <span class="mi">3</span><span class="p">)</span> <span class="o">+</span> <span class="n">s</span><span class="p">)</span>
+<span class="linenos">14</span>    <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">stars</span><span class="p">:</span>
+<span class="linenos">15</span>        <span class="n">result</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">s</span> <span class="o">*</span> <span class="mi">3</span><span class="p">)</span>
+<span class="linenos">16</span>        
+<span class="linenos">17</span>    <span class="k">return</span> <span class="n">result</span>
+<span class="linenos">18</span>
+<span class="linenos">19</span><span class="n">n</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">stdin</span><span class="o">.</span><span class="n">readline</span><span class="p">())</span>
+<span class="linenos">20</span><span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">draw_star</span><span class="p">(</span><span class="n">n</span><span class="p">)))</span>
+</code></pre></div>
+</div></section>
+</main>
+<footer class="site-footer"><div class="container">매일 자정, 그날 푼 풀이를 자동으로 분석해서 올려요.</div></footer>
+</body>
+</html>
