@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-07",
+  "problems": [
+    {
+      "slug": "2026-12-07-boj-2630",
+      "date": "2026-12-07",
+      "title": "색종이 만들기",
+      "tier": "Silver II",
+      "number": "2630",
+      "link": "https://acmicpc.net/problem/2630",
+      "site": "백준",
+      "language": "Python",
+      "categories": "분할 정복, 재귀",
+      "performance": "메모리: 13728 KB, 시간: 38 ms, 언어: Python 3",
+      "code": "count = 0\nbCount = 0\n\ndef cut(lst, length, row, col):\n\n    global count\n    global bCount\n\n    check = lst[row][col]\n\n    for i in range(length):\n        for j in range(length):\n            if lst[row + i][col + j] != check:\n                cut(lst, length//2, row + (length // 2), col)\n                cut(lst, length // 2, row, col + (length // 2))\n                cut(lst, length // 2, row, col)\n                cut(lst, length // 2, row + (length // 2), col + (length // 2))\n                return\n\n    if check == '0':\n        count += 1\n    else:\n        bCount += 1\n    \n    \nn = int(input())\nlst = []\nfor i in range(n):\n    lst.append(list(input().split()))\n\ncut(lst, n, 0, 0)\n\nprint(count)\nprint(bCount)",
+      "code_ext": ".py",
+      "folder": "Python/백준/Silver/2630. 색종이 만들기",
+      "analysis": {
+        "problem_summary": "N×N 크기(N은 최대 128인 2의 거듭제곱) 종이를 모두 같은 색이 될 때까지 4등분하며 하얀색과 파란색 색종이의 개수를 구하는 문제",
+        "intended_approach": "이 문제는 4분할을 이용한 분할 정복과 재귀 탐색으로 푸는 문제야. 현재 영역의 칸들이 모두 같은 색인지 확인하고, 색이 다르면 4개의 똑같은 크기의 영역으로 나누어 재귀적으로 검사하는 방식이 핵심이야.",
+        "approach_match": true,
+        "verdict": "최선",
+        "my_time": "O(N^2 log N)",
+        "best_time": "O(N^2 log N)",
+        "my_space": "O(N^2)",
+        "best_space": "O(N^2)",
+        "complexity_note": "재귀 호출의 깊이는 최대 log N이고, 각 깊이 수준에서 전체 영역의 모든 칸을 검사하므로 시간 복잡도는 O(N^2 log N)이야. N이 최대 128로 매우 작아서 연산 횟수가 약 11만 번 이하로 매우 빠르게 동작해.",
+        "summary": "맞아, 재귀 함수를 사용해서 영역 전체의 색상을 확인하고 다를 경우 4개의 영역으로 나뉘어 다시 탐색하는 분할 정복으로 깔끔하게 풀었어.",
+        "good_points": [
+          "분할 정복의 전형적인 구조를 직관적이고 정확하게 재귀 함수로 잘 구현했어.",
+          "이중 반복문으로 색상을 검사하다가 다른 색이 나오는 순간 바로 4분할 재귀 호출을 하고 return하여 불필요한 연산을 끊어준 점이 좋아."
+        ],
+        "comments": [],
+        "weaknesses": [],
+        "better_summary": "",
+        "better_code": ""
+      }
+    }
+  ]
+}
