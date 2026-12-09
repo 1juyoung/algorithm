@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-08",
+  "problems": [
+    {
+      "slug": "2026-12-08-boj-1780",
+      "date": "2026-12-08",
+      "title": "종이의 개수",
+      "tier": "Silver II",
+      "number": "1780",
+      "link": "https://acmicpc.net/problem/1780",
+      "site": "백준",
+      "language": "Python",
+      "categories": "분할 정복, 재귀",
+      "performance": "메모리: 281152 KB, 시간: 2230 ms, 언어: Python 3",
+      "code": "mCount = 0\nzCount = 0\noCount = 0\n\n\ndef cut(lst, length, row, col):\n\n    global mCount\n    global zCount\n    global oCount\n\n    check = lst[row][col]\n\n    for i in range(length):\n        for j in range(length):\n            if lst[row + i][col + j] != check:\n                length = length // 3\n                cut(lst, length, row, col)\n                cut(lst, length, row + length, col)\n                cut(lst, length, row + length + length, col)\n                cut(lst, length, row + length + length, col + length)\n                cut(lst, length, row + length + length, col + length + length)\n                cut(lst, length, row, col + length)\n                cut(lst, length, row, col + length + length)\n                cut(lst, length, row + length, col + length)\n                cut(lst, length, row + length, col + length + length)\n                return\n    if check == '-1':\n        mCount += 1\n    elif check == '0':\n        zCount += 1\n    else:\n        oCount += 1\n\n\n\n\nn = int(input())\nlst = []\nfor i in range(n):\n    lst.append(input().split())\n\ncut(lst, n, 0, 0)\n\nprint(mCount)\nprint(zCount)\nprint(oCount)",
+      "code_ext": ".py",
+      "folder": "Python/백준/Silver/1780. 종이의 개수",
+      "analysis": {
+        "problem_summary": "N×N 크기의 종이(N ≤ 2187, N은 3의 거듭제곱)를 9등분해 가며 모두 같은 숫자로 채워진 종이의 개수를 구하는 문제야.",
+        "intended_approach": "이 문제는 분할 정복과 재귀 탐색으로 푸는 문제야. 종이 전체가 같은 숫자인지 확인하고, 아니라면 9개의 같은 크기 구역으로 나누어 각각 재귀 호출하는 방식으로 해결해.",
+        "approach_match": true,
+        "verdict": "개선 가능",
+        "my_time": "O(N^2 log N)",
+        "best_time": "O(N^2 log N)",
+        "my_space": "O(N^2)",
+        "best_space": "O(N^2)",
+        "complexity_note": "각 영역 검사에 O(영역크기)가 들고, 9분할로 나누어지므로 Master Theorem에 의해 O(N^2 log N) 복잡도가 돼. N이 최대 2187이므로 전체 연산 횟수는 충분히 시간 제한(2초) 안에 들어와.",
+        "summary": "맞아, 분할 정복과 재귀를 이용해서 문제 의도대로 잘 풀었어. 기저 조건 탐색 후 9개의 하위 영역으로 나누는 로직을 바르게 구현했어.",
+        "good_points": [
+          "분할 정복의 재귀 분기 조건과 기저 조건을 정확하게 구현했어.",
+          "입력값을 정수(int)로 변환하지 않고 문자열 그대로 비교해서 소소한 시간 단축을 챙겼어."
+        ],
+        "comments": [
+          {
+            "title": "9번의 재귀 호출 하드코딩 단순화",
+            "body": "9개의 하위 영역을 하나씩 직접 9줄로 써두면 오타가 나기 쉽고 가독성이 떨어져. 2중 for문을 활용해 좌표 오프셋을 계산하면 훨씬 깔끔해져."
+          },
+          {
+            "title": "전역 변수(global) 제거",
+            "body": "global 키워드로 카운트를 올리는 대신 함수가 각 카운트 배열이나 튜플을 반환하게 만들면 전역 상태 없이 순수한 함수로 작성할 수 있어."
+          },
+          {
+            "title": "빠른 입력 처리 사용",
+            "body": "N이 최대 2187줄이라 입력을 여러 번 받는데, sys.stdin.readline을 사용하면 입력 처리 시간을 줄일 수 있어."
+          }
+        ],
+        "weaknesses": [
+          {
+            "tag": "구현 · 시뮬레이션",
+            "reason": "9개의 분할 영역 재귀 호출을 하드코딩 방식으로 작성하여 코드 가독성을 떨어뜨리고 오타 발생 가능성을 높였어."
+          }
+        ],
+        "better_summary": "9개 구역 탐색을 2중 반복문으로 간결하게 처리하고, 카운트 값을 함수 반환값으로 전달해 global 변수 사용을 피하는 것이 좋아.",
+        "better_code": "import sys\ninput = sys.stdin.readline\n\ndef solve(x, y, n):\n    check = paper[x][y]\n    for i in range(x, x + n):\n        for j in range(y, y + n):\n            if paper[i][j] != check:\n                next_n = n // 3\n                result = [0, 0, 0]\n                for dx in range(3):\n                    for dy in range(3):\n                        sub = solve(x + dx * next_n, y + dy * next_n, next_n)\n                        for k in range(3):\n                            result[k] += sub[k]\n                return result\n\n    if check == '-1':\n        return [1, 0, 0]\n    elif check == '0':\n        return [0, 1, 0]\n    else:\n        return [0, 0, 1]\n\nn = int(input())\npaper = [input().split() for _ in range(n)]\n\nans = solve(0, 0, n)\nprint(ans[0])\nprint(ans[1])\nprint(ans[2])"
+      }
+    }
+  ]
+}

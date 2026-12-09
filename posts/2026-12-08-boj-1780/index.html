@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3f4ef">
+<title>백준 1780 종이의 개수 · 1juyoung의 알고리즘 노트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="../../"><span class="prompt">&gt;</span> 1juyoung/algo-notes</a>
+    <a class="header-link" href="https://github.com/1juyoung/algorithm" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</header>
+<main class="container post">
+  <a class="back" href="../../">← 목록으로</a>
+  <p class="post-meta">2026-12-08 · 백준 1780 · Silver II</p>
+  <h1>종이의 개수</h1>
+  <p class="summary">N×N 크기의 종이(N ≤ 2187, N은 3의 거듭제곱)를 9등분해 가며 모두 같은 숫자로 채워진 종이의 개수를 구하는 문제야.</p>
+  <a class="ext" href="https://acmicpc.net/problem/1780" target="_blank" rel="noopener">문제 보러 가기 ↗</a>
+  <div class="approach"><span class="label">푸는 방법</span><p>이 문제는 분할 정복과 재귀 탐색으로 푸는 문제야. 종이 전체가 같은 숫자인지 확인하고, 아니라면 9개의 같은 크기 구역으로 나누어 각각 재귀 호출하는 방식으로 해결해.</p></div>
+  <section><h2>내 풀이</h2><div class="code-card"><div class="code-head"><span>my solution</span><span>python</span></div><div class="hl"><pre><span></span><code><span class="linenos"> 1</span><span class="n">mCount</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="linenos"> 2</span><span class="n">zCount</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="linenos"> 3</span><span class="n">oCount</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="linenos"> 4</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="k">def</span><span class="w"> </span><span class="nf">cut</span><span class="p">(</span><span class="n">lst</span><span class="p">,</span> <span class="n">length</span><span class="p">,</span> <span class="n">row</span><span class="p">,</span> <span class="n">col</span><span class="p">):</span>
+<span class="linenos"> 7</span>
+<span class="linenos"> 8</span>    <span class="k">global</span> <span class="n">mCount</span>
+<span class="linenos"> 9</span>    <span class="k">global</span> <span class="n">zCount</span>
+<span class="linenos">10</span>    <span class="k">global</span> <span class="n">oCount</span>
+<span class="linenos">11</span>
+<span class="linenos">12</span>    <span class="n">check</span> <span class="o">=</span> <span class="n">lst</span><span class="p">[</span><span class="n">row</span><span class="p">][</span><span class="n">col</span><span class="p">]</span>
+<span class="linenos">13</span>
+<span class="linenos">14</span>    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">length</span><span class="p">):</span>
+<span class="linenos">15</span>        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">length</span><span class="p">):</span>
+<span class="linenos">16</span>            <span class="k">if</span> <span class="n">lst</span><span class="p">[</span><span class="n">row</span> <span class="o">+</span> <span class="n">i</span><span class="p">][</span><span class="n">col</span> <span class="o">+</span> <span class="n">j</span><span class="p">]</span> <span class="o">!=</span> <span class="n">check</span><span class="p">:</span>
+<span class="linenos">17</span>                <span class="n">length</span> <span class="o">=</span> <span class="n">length</span> <span class="o">//</span> <span class="mi">3</span>
+<span class="linenos">18</span>                <span class="n">cut</span><span class="p">(</span><span class="n">lst</span><span class="p">,</span> <span class="n">length</span><span class="p">,</span> <span class="n">row</span><span class="p">,</span> <span class="n">col</span><span class="p">)</span>
+<span class="linenos">19</span>                <span class="n">cut</span><span class="p">(</span><span class="n">lst</span><span class="p">,</span> <span class="n">length</span><span class="p">,</span> <span class="n">row</span> <span class="o">+</span> <span class="n">length</span><span class="p">,</span> <span class="n">col</span><span class="p">)</span>
+<span class="linenos">20</span>                <span class="n">cut</span><span class="p">(</span><span class="n">lst</span><span class="p">,</span> <span class="n">length</span><span class="p">,</span> <span class="n">row</span> <span class="o">+</span> <span class="n">length</span> <span class="o">+</span> <span class="n">length</span><span class="p">,</span> <span class="n">col</span><span class="p">)</span>
+<span class="linenos">21</span>                <span class="n">cut</span><span class="p">(</span><span class="n">lst</span><span class="p">,</span> <span class="n">length</span><span class="p">,</span> <span class="n">row</span> <span class="o">+</span> <span class="n">length</span> <span class="o">+</span> <span class="n">length</span><span class="p">,</span> <span class="n">col</span> <span class="o">+</span> <span class="n">length</span><span class="p">)</span>
+<span class="linenos">22</span>                <span class="n">cut</span><span class="p">(</span><span class="n">lst</span><span class="p">,</span> <span class="n">length</span><span class="p">,</span> <span class="n">row</span> <span class="o">+</span> <span class="n">length</span> <span class="o">+</span> <span class="n">length</span><span class="p">,</span> <span class="n">col</span> <span class="o">+</span> <span class="n">length</span> <span class="o">+</span> <span class="n">length</span><span class="p">)</span>
+<span class="linenos">23</span>                <span class="n">cut</span><span class="p">(</span><span class="n">lst</span><span class="p">,</span> <span class="n">length</span><span class="p">,</span> <span class="n">row</span><span class="p">,</span> <span class="n">col</span> <span class="o">+</span> <span class="n">length</span><span class="p">)</span>
+<span class="linenos">24</span>                <span class="n">cut</span><span class="p">(</span><span class="n">lst</span><span class="p">,</span> <span class="n">length</span><span class="p">,</span> <span class="n">row</span><span class="p">,</span> <span class="n">col</span> <span class="o">+</span> <span class="n">length</span> <span class="o">+</span> <span class="n">length</span><span class="p">)</span>
+<span class="linenos">25</span>                <span class="n">cut</span><span class="p">(</span><span class="n">lst</span><span class="p">,</span> <span class="n">length</span><span class="p">,</span> <span class="n">row</span> <span class="o">+</span> <span class="n">length</span><span class="p">,</span> <span class="n">col</span> <span class="o">+</span> <span class="n">length</span><span class="p">)</span>
+<span class="linenos">26</span>                <span class="n">cut</span><span class="p">(</span><span class="n">lst</span><span class="p">,</span> <span class="n">length</span><span class="p">,</span> <span class="n">row</span> <span class="o">+</span> <span class="n">length</span><span class="p">,</span> <span class="n">col</span> <span class="o">+</span> <span class="n">length</span> <span class="o">+</span> <span class="n">length</span><span class="p">)</span>
+<span class="linenos">27</span>                <span class="k">return</span>
+<span class="linenos">28</span>    <span class="k">if</span> <span class="n">check</span> <span class="o">==</span> <span class="s1">'-1'</span><span class="p">:</span>
+<span class="linenos">29</span>        <span class="n">mCount</span> <span class="o">+=</span> <span class="mi">1</span>
+<span class="linenos">30</span>    <span class="k">elif</span> <span class="n">check</span> <span class="o">==</span> <span class="s1">'0'</span><span class="p">:</span>
+<span class="linenos">31</span>        <span class="n">zCount</span> <span class="o">+=</span> <span class="mi">1</span>
+<span class="linenos">32</span>    <span class="k">else</span><span class="p">:</span>
+<span class="linenos">33</span>        <span class="n">oCount</span> <span class="o">+=</span> <span class="mi">1</span>
+<span class="linenos">34</span>
+<span class="linenos">35</span>
+<span class="linenos">36</span>
+<span class="linenos">37</span>
+<span class="linenos">38</span><span class="n">n</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">())</span>
+<span class="linenos">39</span><span class="n">lst</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="linenos">40</span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<span class="linenos">41</span>    <span class="n">lst</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">input</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">())</span>
+<span class="linenos">42</span>
+<span class="linenos">43</span><span class="n">cut</span><span class="p">(</span><span class="n">lst</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="linenos">44</span>
+<span class="linenos">45</span><span class="nb">print</span><span class="p">(</span><span class="n">mCount</span><span class="p">)</span>
+<span class="linenos">46</span><span class="nb">print</span><span class="p">(</span><span class="n">zCount</span><span class="p">)</span>
+<span class="linenos">47</span><span class="nb">print</span><span class="p">(</span><span class="n">oCount</span><span class="p">)</span>
+</code></pre></div>
+</div></section>
+  <section class="judge ok"><div class="judge-head"><h2>내 풀이는?</h2><span class="judge-mark ok">✓ 방향 맞음</span></div><p>맞아, 분할 정복과 재귀를 이용해서 문제 의도대로 잘 풀었어. 기저 조건 탐색 후 9개의 하위 영역으로 나누는 로직을 바르게 구현했어.</p></section>
+  <section class="card cx-card">
+    <div class="cx-head"><span class="label">시간 복잡도</span>
+      <span class="badge warn">개선 가능</span></div>
+    <div class="cx-big"><mark>O(N^2 log N)</mark></div>
+    <div class="space"><div><span class="label">내 공간</span><code>O(N^2)</code></div><div><span class="label">최선 공간</span><code>O(N^2)</code></div></div>
+    <p>각 영역 검사에 O(영역크기)가 들고, 9분할로 나누어지므로 Master Theorem에 의해 O(N^2 log N) 복잡도가 돼. N이 최대 2187이므로 전체 연산 횟수는 충분히 시간 제한(2초) 안에 들어와.</p>
+  </section>
+  <div class="two-col"><section><h2>잘한 점</h2><ul class="plus"><li>분할 정복의 재귀 분기 조건과 기저 조건을 정확하게 구현했어.</li><li>입력값을 정수(int)로 변환하지 않고 문자열 그대로 비교해서 소소한 시간 단축을 챙겼어.</li></ul></section><section><h2>코멘트</h2><div class="comment"><strong>9번의 재귀 호출 하드코딩 단순화</strong><p>9개의 하위 영역을 하나씩 직접 9줄로 써두면 오타가 나기 쉽고 가독성이 떨어져. 2중 for문을 활용해 좌표 오프셋을 계산하면 훨씬 깔끔해져.</p></div><div class="comment"><strong>전역 변수(global) 제거</strong><p>global 키워드로 카운트를 올리는 대신 함수가 각 카운트 배열이나 튜플을 반환하게 만들면 전역 상태 없이 순수한 함수로 작성할 수 있어.</p></div><div class="comment"><strong>빠른 입력 처리 사용</strong><p>N이 최대 2187줄이라 입력을 여러 번 받는데, sys.stdin.readline을 사용하면 입력 처리 시간을 줄일 수 있어.</p></div></section></div>
+  <section><h2>이 문제에서 드러난 약점</h2><div class="card weak-table"><div class="weak-row"><span class="weak-tag">구현 · 시뮬레이션</span><span>9개의 분할 영역 재귀 호출을 하드코딩 방식으로 작성하여 코드 가독성을 떨어뜨리고 오타 발생 가능성을 높였어.</span></div></div></section>
+  <section><h2>더 나은 풀이</h2><p>9개 구역 탐색을 2중 반복문으로 간결하게 처리하고, 카운트 값을 함수 반환값으로 전달해 global 변수 사용을 피하는 것이 좋아.</p><div class="code-card"><div class="code-head"><span>better · O(N^2 log N)</span><span>python</span></div><div class="hl"><pre><span></span><code><span class="linenos"> 1</span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="linenos"> 2</span><span class="nb">input</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">stdin</span><span class="o">.</span><span class="n">readline</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="k">def</span><span class="w"> </span><span class="nf">solve</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+<span class="linenos"> 5</span>    <span class="n">check</span> <span class="o">=</span> <span class="n">paper</span><span class="p">[</span><span class="n">x</span><span class="p">][</span><span class="n">y</span><span class="p">]</span>
+<span class="linenos"> 6</span>    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">x</span> <span class="o">+</span> <span class="n">n</span><span class="p">):</span>
+<span class="linenos"> 7</span>        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">y</span> <span class="o">+</span> <span class="n">n</span><span class="p">):</span>
+<span class="linenos"> 8</span>            <span class="k">if</span> <span class="n">paper</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span> <span class="o">!=</span> <span class="n">check</span><span class="p">:</span>
+<span class="linenos"> 9</span>                <span class="n">next_n</span> <span class="o">=</span> <span class="n">n</span> <span class="o">//</span> <span class="mi">3</span>
+<span class="linenos">10</span>                <span class="n">result</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+<span class="linenos">11</span>                <span class="k">for</span> <span class="n">dx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+<span class="linenos">12</span>                    <span class="k">for</span> <span class="n">dy</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+<span class="linenos">13</span>                        <span class="n">sub</span> <span class="o">=</span> <span class="n">solve</span><span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="n">dx</span> <span class="o">*</span> <span class="n">next_n</span><span class="p">,</span> <span class="n">y</span> <span class="o">+</span> <span class="n">dy</span> <span class="o">*</span> <span class="n">next_n</span><span class="p">,</span> <span class="n">next_n</span><span class="p">)</span>
+<span class="linenos">14</span>                        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+<span class="linenos">15</span>                            <span class="n">result</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">+=</span> <span class="n">sub</span><span class="p">[</span><span class="n">k</span><span class="p">]</span>
+<span class="linenos">16</span>                <span class="k">return</span> <span class="n">result</span>
+<span class="linenos">17</span>
+<span class="linenos">18</span>    <span class="k">if</span> <span class="n">check</span> <span class="o">==</span> <span class="s1">'-1'</span><span class="p">:</span>
+<span class="linenos">19</span>        <span class="k">return</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+<span class="linenos">20</span>    <span class="k">elif</span> <span class="n">check</span> <span class="o">==</span> <span class="s1">'0'</span><span class="p">:</span>
+<span class="linenos">21</span>        <span class="k">return</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+<span class="linenos">22</span>    <span class="k">else</span><span class="p">:</span>
+<span class="linenos">23</span>        <span class="k">return</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
+<span class="linenos">24</span>
+<span class="linenos">25</span><span class="n">n</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">())</span>
+<span class="linenos">26</span><span class="n">paper</span> <span class="o">=</span> <span class="p">[</span><span class="nb">input</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">()</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)]</span>
+<span class="linenos">27</span>
+<span class="linenos">28</span><span class="n">ans</span> <span class="o">=</span> <span class="n">solve</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+<span class="linenos">29</span><span class="nb">print</span><span class="p">(</span><span class="n">ans</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="linenos">30</span><span class="nb">print</span><span class="p">(</span><span class="n">ans</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<span class="linenos">31</span><span class="nb">print</span><span class="p">(</span><span class="n">ans</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span>
+</code></pre></div>
+</div></section>
+</main>
+<footer class="site-footer"><div class="container">매일 자정, 그날 푼 풀이를 자동으로 분석해서 올려요.</div></footer>
+</body>
+</html>
