@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-09",
+  "problems": [
+    {
+      "slug": "2026-12-09-boj-1992",
+      "date": "2026-12-09",
+      "title": "쿼드트리",
+      "tier": "Silver I",
+      "number": "1992",
+      "link": "https://acmicpc.net/problem/1992",
+      "site": "백준",
+      "language": "Python",
+      "categories": "분할 정복, 재귀",
+      "performance": "메모리: 13728 KB, 시간: 31 ms, 언어: Python 3",
+      "code": "answer = []\n\ndef cut(lst, length, row, col):\n\n    global answer\n\n    check = lst[row][col]\n\n    for i in range(length):\n        for j in range(length):\n            if lst[row + i][col + j] != check:\n                length = length // 2\n                answer.append('(')\n                cut(lst, length, row, col)\n                cut(lst, length, row, col + length)\n                cut(lst, length, row + length, col)\n                cut(lst, length, row + length, col + length)\n                answer.append(')')\n                return\n\n    answer.append(check)\n    \nn = int(input())\nlst = []\n\nfor i in range(n):\n    lst.append(input())\n\ncut(lst, n, 0, 0)\n\nprint(\"\".join(answer))",
+      "code_ext": ".py",
+      "folder": "Python/백준/Silver/1992. 쿼드트리",
+      "analysis": {
+        "problem_summary": "N(1 ≤ N ≤ 64) 크기의 2차원 흑백 영상을 동일한 숫자로 구성되어 있는지 확인하며 4분할로 재귀 압축하는 문제이다.",
+        "intended_approach": "이 문제는 전체 영역이 같은 숫자로 이루어져 있는지 확인하고, 아니라면 4개의 영역으로 분할하여 재귀적으로 압축하는 분할 정복으로 푸는 문제야.",
+        "approach_match": true,
+        "verdict": "최선",
+        "my_time": "O(N^2 log N)",
+        "best_time": "O(N^2 log N)",
+        "my_space": "O(N^2)",
+        "best_space": "O(N^2)",
+        "complexity_note": "각 재귀 단계에서 현재 영역의 모든 칸을 검사하고, 불일치 시 4개의 영역으로 나누어 재귀 호출을 진행해. N이 최대 64로 매우 작기 때문에 전체 연산 횟수는 약 수천 번 수준에 불과하여 매우 빠르게 동작해.",
+        "summary": "맞아, 분할 정복과 재귀를 이용해 영역을 4등분하며 깔끔하게 정석대로 풀었어.",
+        "good_points": [
+          "불일치 문자를 발견하는 순간 즉시 4분할 재귀를 호출하고 return으로 탈출하여 불필요한 연산을 줄임",
+          "괄호의 시작('(')과 끝(')')을 4분할 재귀 호출 감싸는 형태로 배치하여 압축 형식을 직관적으로 잘 구현함"
+        ],
+        "comments": [],
+        "weaknesses": [],
+        "better_summary": "",
+        "better_code": ""
+      }
+    }
+  ]
+}
