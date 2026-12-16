@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3f4ef">
+<title>백준 2164 카드2 · 1juyoung의 알고리즘 노트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="../../"><span class="prompt">&gt;</span> 1juyoung/algo-notes</a>
+    <a class="header-link" href="https://github.com/1juyoung/algorithm" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</header>
+<main class="container post">
+  <a class="back" href="../../">← 목록으로</a>
+  <p class="post-meta">2026-12-16 · 백준 2164 · Silver IV</p>
+  <h1>카드2</h1>
+  <p class="summary">1부터 N(1 ≤ N ≤ 500,000)까지 놓인 카드에서 맨 위는 버리고 그 다음 카드는 맨 아래로 옮기는 과정을 1장이 남을 때까지 반복하는 문제야.</p>
+  <a class="ext" href="https://acmicpc.net/problem/2164" target="_blank" rel="noopener">문제 보러 가기 ↗</a>
+  <div class="approach"><span class="label">푸는 방법</span><p>이 문제는 큐(Queue) 자료구조를 활용해 맨 앞 요소를 버리고 다음 요소를 맨 뒤로 이동시키는 시뮬레이션을 O(N) 시간에 수행하는 문제야.</p></div>
+  <section><h2>내 풀이</h2><div class="code-card"><div class="code-head"><span>my solution</span><span>python</span></div><div class="hl"><pre><span></span><code><span class="linenos"> 1</span><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">deque</span>
+<span class="linenos"> 2</span>
+<span class="linenos"> 3</span><span class="n">n</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">())</span>
+<span class="linenos"> 4</span>
+<span class="linenos"> 5</span><span class="n">num</span> <span class="o">=</span> <span class="n">deque</span><span class="p">()</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+<span class="linenos"> 8</span>    <span class="n">num</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">))</span>
+<span class="linenos"> 9</span>
+<span class="linenos">10</span><span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="n">num</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
+<span class="linenos">11</span>    <span class="n">num</span><span class="o">.</span><span class="n">popleft</span><span class="p">()</span>
+<span class="linenos">12</span>    <span class="n">number</span> <span class="o">=</span> <span class="n">num</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="linenos">13</span>    <span class="n">num</span><span class="o">.</span><span class="n">popleft</span><span class="p">()</span>
+<span class="linenos">14</span>    <span class="n">num</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">number</span><span class="p">)</span>
+<span class="linenos">15</span>
+<span class="linenos">16</span><span class="nb">print</span><span class="p">(</span><span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">num</span><span class="p">))</span>
+</code></pre></div>
+</div></section>
+  <section class="judge ok"><div class="judge-head"><h2>내 풀이는?</h2><span class="judge-mark ok">✓ 방향 맞음</span></div><p>맞아, collections.deque를 사용해서 큐 자료구조 시뮬레이션 방식으로 잘 풀었어.</p></section>
+  <section class="card cx-card">
+    <div class="cx-head"><span class="label">시간 복잡도</span>
+      <span class="badge warn">개선 가능</span></div>
+    <div class="cx-big"><mark>O(N)</mark></div>
+    <div class="space"><div><span class="label">내 공간</span><code>O(N)</code></div><div><span class="label">최선 공간</span><code>O(N)</code></div></div>
+    <p>deque의 popleft와 append 연산은 모두 O(1)이므로, N=500,000일 때 총 N-1번의 반복을 통해 약 100만 번 이하의 연산으로 시간 초과 없이 안정적으로 통과해.</p>
+  </section>
+  <div class="two-col"><section><h2>잘한 점</h2><ul class="plus"><li>파이썬 list 대신 collections.deque를 사용해 O(1) 시간에 popleft() 연산을 효율적으로 처리했어.</li><li>문제에서 요구한 카드 이동 과정을 반복문 조건으로 정확하게 구현했어.</li></ul></section><section><h2>코멘트</h2><div class="comment"><strong>불필요한 인덱싱 및 중복 popleft 연산</strong><p>number = num[0]으로 조회한 뒤 다시 popleft()를 부르지 않고, num.append(num.popleft())처럼 한 번에 꺼내서 붙이면 코드가 훨씬 명확해져.</p></div><div class="comment"><strong>불필요한 문자열 형변환</strong><p>숫자를 굳이 str(i)로 변환해 저장하고 마지막에 join을 쓸 필요 없이, 정수 상태로 유지하고 print(num[0])으로 출력하는 게 메모리와 속도 면에서 이득이야.</p></div><div class="comment"><strong>deque 생성 방식 간소화</strong><p>for 문으로 하나씩 append하는 대신 deque(range(1, n + 1))로 한 줄 만에 직관적으로 초기화할 수 있어.</p></div></section></div>
+  <section><h2>이 문제에서 드러난 약점</h2><div class="card weak-table"><div class="weak-row"><span class="weak-tag">자료구조 선택</span><span>deque를 생성하고 조작할 때 불필요한 문자열 형변환과 0번 인덱스 접근 방식을 사용해 코드가 약간 번잡해졌어.</span></div></div></section>
+  <section><h2>더 나은 풀이</h2><p>deque(range(1, n + 1))로 바로 초기화하고, num.append(num.popleft())로 이동 동작을 단축하면 훨씬 가독성이 뛰어난 코드가 돼.</p><div class="code-card"><div class="code-head"><span>better · O(N)</span><span>python</span></div><div class="hl"><pre><span></span><code><span class="linenos"> 1</span><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">deque</span>
+<span class="linenos"> 2</span>
+<span class="linenos"> 3</span><span class="n">n</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">())</span>
+<span class="linenos"> 4</span><span class="n">num</span> <span class="o">=</span> <span class="n">deque</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">))</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="k">while</span> <span class="nb">len</span><span class="p">(</span><span class="n">num</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+<span class="linenos"> 7</span>    <span class="n">num</span><span class="o">.</span><span class="n">popleft</span><span class="p">()</span>
+<span class="linenos"> 8</span>    <span class="n">num</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">num</span><span class="o">.</span><span class="n">popleft</span><span class="p">())</span>
+<span class="linenos"> 9</span>
+<span class="linenos">10</span><span class="nb">print</span><span class="p">(</span><span class="n">num</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+</code></pre></div>
+</div></section>
+</main>
+<footer class="site-footer"><div class="container">매일 자정, 그날 푼 풀이를 자동으로 분석해서 올려요.</div></footer>
+</body>
+</html>

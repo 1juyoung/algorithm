@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-16",
+  "problems": [
+    {
+      "slug": "2026-12-16-boj-18258",
+      "date": "2026-12-16",
+      "title": "큐 2",
+      "tier": "Silver IV",
+      "number": "18258",
+      "link": "https://acmicpc.net/problem/18258",
+      "site": "백준",
+      "language": "Python",
+      "categories": "자료 구조, 큐",
+      "performance": "메모리: 125792 KB, 시간: 840 ms, 언어: Python 3",
+      "code": "import sys\nfrom collections import deque\n\ninput = sys.stdin.readline\nn = int(input())\n\nanswer = deque()\nprt = []\n\nfor i in range(n):\n    action = input().split()\n\n    if action[0] == 'push':\n        answer.append(action[1])\n    elif action[0] == 'pop':\n        if len(answer) != 0:\n            prt.append(answer.popleft())\n        else:\n            prt.append('-1')\n    elif action[0] == 'size':\n        prt.append(str(len(answer)))\n    elif action[0] == 'empty':\n        if len(answer) != 0:\n            prt.append('0')\n        else:\n            prt.append('1')\n    elif action[0] == 'front':\n        if len(answer) != 0:\n            prt.append(answer[0])\n        else:\n            prt.append('-1')\n    else:\n        if len(answer) != 0:\n            prt.append(answer[-1])\n        else:\n            prt.append('-1')\n\nprint(\"\\n\".join(prt))   ",
+      "code_ext": ".py",
+      "folder": "Python/백준/Silver/18258. 큐 2",
+      "analysis": {
+        "problem_summary": "명령의 수 N이 최대 2,000,000개 주어질 때, 큐의 기본 연산 6가지를 빠르게 수행하는 문제야.",
+        "intended_approach": "이 문제는 collections.deque를 사용해 맨 앞 요소의 추출과 삽입을 O(1)에 처리하고, 입력과 출력을 빠르게 처리하는 문제야.",
+        "approach_match": true,
+        "verdict": "최선",
+        "my_time": "O(N)",
+        "best_time": "O(N)",
+        "my_space": "O(N)",
+        "best_space": "O(N)",
+        "complexity_note": "N이 최대 2,000,000이므로 O(1) 연산을 갖는 deque를 통해 총 약 2,000,000번의 연산만 수행해. 입출력 최적화도 잘 되어 있어 파이썬의 3초 시간 제한 내에 충분히 통과해.",
+        "summary": "맞아, collections.deque 자료구조와 입출력 최적화를 활용해서 시간 초과 없이 아주 깔끔하게 풀었어.",
+        "good_points": [
+          "collections.deque를 사용해 popleft() 연산을 O(1)로 효율적으로 처리했어.",
+          "sys.stdin.readline과 join을 활용해 최대 200만 건의 입출력 병목을 제대로 해결했어."
+        ],
+        "comments": [
+          {
+            "title": "큐가 비어있는지 확인할 때의 파이썬 스타일",
+            "body": "if len(answer) != 0: 대신 if answer: 형태로 작성하면 훨씬 파이썬답고 읽기 쉬운 코드가 돼."
+          }
+        ],
+        "weaknesses": [],
+        "better_summary": "",
+        "better_code": ""
+      }
+    },
+    {
+      "slug": "2026-12-16-boj-2164",
+      "date": "2026-12-16",
+      "title": "카드2",
+      "tier": "Silver IV",
+      "number": "2164",
+      "link": "https://acmicpc.net/problem/2164",
+      "site": "백준",
+      "language": "Python",
+      "categories": "자료 구조, 큐",
+      "performance": "메모리: 41548 KB, 시간: 224 ms, 언어: Python 3",
+      "code": "from collections import deque\n\nn = int(input())\n\nnum = deque()\n\nfor i in range(1, n + 1):\n    num.append(str(i))\n\nwhile len(num) != 1:\n    num.popleft()\n    number = num[0]\n    num.popleft()\n    num.append(number)\n\nprint(\"\".join(num))",
+      "code_ext": ".py",
+      "folder": "Python/백준/Silver/2164. 카드2",
+      "analysis": {
+        "problem_summary": "1부터 N(1 ≤ N ≤ 500,000)까지 놓인 카드에서 맨 위는 버리고 그 다음 카드는 맨 아래로 옮기는 과정을 1장이 남을 때까지 반복하는 문제야.",
+        "intended_approach": "이 문제는 큐(Queue) 자료구조를 활용해 맨 앞 요소를 버리고 다음 요소를 맨 뒤로 이동시키는 시뮬레이션을 O(N) 시간에 수행하는 문제야.",
+        "approach_match": true,
+        "verdict": "개선 가능",
+        "my_time": "O(N)",
+        "best_time": "O(N)",
+        "my_space": "O(N)",
+        "best_space": "O(N)",
+        "complexity_note": "deque의 popleft와 append 연산은 모두 O(1)이므로, N=500,000일 때 총 N-1번의 반복을 통해 약 100만 번 이하의 연산으로 시간 초과 없이 안정적으로 통과해.",
+        "summary": "맞아, collections.deque를 사용해서 큐 자료구조 시뮬레이션 방식으로 잘 풀었어.",
+        "good_points": [
+          "파이썬 list 대신 collections.deque를 사용해 O(1) 시간에 popleft() 연산을 효율적으로 처리했어.",
+          "문제에서 요구한 카드 이동 과정을 반복문 조건으로 정확하게 구현했어."
+        ],
+        "comments": [
+          {
+            "title": "불필요한 인덱싱 및 중복 popleft 연산",
+            "body": "number = num[0]으로 조회한 뒤 다시 popleft()를 부르지 않고, num.append(num.popleft())처럼 한 번에 꺼내서 붙이면 코드가 훨씬 명확해져."
+          },
+          {
+            "title": "불필요한 문자열 형변환",
+            "body": "숫자를 굳이 str(i)로 변환해 저장하고 마지막에 join을 쓸 필요 없이, 정수 상태로 유지하고 print(num[0])으로 출력하는 게 메모리와 속도 면에서 이득이야."
+          },
+          {
+            "title": "deque 생성 방식 간소화",
+            "body": "for 문으로 하나씩 append하는 대신 deque(range(1, n + 1))로 한 줄 만에 직관적으로 초기화할 수 있어."
+          }
+        ],
+        "weaknesses": [
+          {
+            "tag": "자료구조 선택",
+            "reason": "deque를 생성하고 조작할 때 불필요한 문자열 형변환과 0번 인덱스 접근 방식을 사용해 코드가 약간 번잡해졌어."
+          }
+        ],
+        "better_summary": "deque(range(1, n + 1))로 바로 초기화하고, num.append(num.popleft())로 이동 동작을 단축하면 훨씬 가독성이 뛰어난 코드가 돼.",
+        "better_code": "from collections import deque\n\nn = int(input())\nnum = deque(range(1, n + 1))\n\nwhile len(num) > 1:\n    num.popleft()\n    num.append(num.popleft())\n\nprint(num[0])"
+      }
+    }
+  ]
+}
