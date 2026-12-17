@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-17",
+  "problems": [
+    {
+      "slug": "2026-12-17-boj-1260",
+      "date": "2026-12-17",
+      "title": "DFS와 BFS",
+      "tier": "Silver II",
+      "number": "1260",
+      "link": "https://acmicpc.net/problem/1260",
+      "site": "백준",
+      "language": "Python",
+      "categories": "너비 우선 탐색, 깊이 우선 탐색, 그래프, 그래프 탐색",
+      "performance": "메모리: 16956 KB, 시간: 244 ms, 언어: Python 3",
+      "code": "from collections import deque\n\nanswer = []\nbAnswer= []\n\ndef dfs(tree, check, c):\n    global answer\n\n    answer.append(c)\n\n    check[c] = True\n\n    for i in tree[c]:\n        if check[i] != True:\n            dfs(tree, check, i)\n\ndef bfs(tree, check, c, q):\n    global bAnswer\n\n    q.append(c)\n    check[c] = True\n\n    while len(q) != 0:\n        n = q.popleft()\n        bAnswer.append(n)\n\n        for i in tree[n]:\n            if check[i] == False:\n                q.append(i)\n                # q에 집어 넣은 애들을 방문 표시 하는 이유는\n                # 앞으로 얘네를 방문 할 것은 당연하기 때문에 True로 변경하는 것임\n                check[i] = True\n\n                \nn, m, v = map(int, input().split())\ntree = {}\nfor i in range(1, n + 1):\n    tree[i] = []\n\nfor j in range(m):\n    a, b = map(int, input().split())\n    tree[a].append(b)\n    tree[b].append(a)\n\nfor l in tree:\n    tree[l].sort()\n\ncheck = []\nbCheck = []\nfor k in range(n + 1):\n    check.append(False)\n    bCheck.append(False)\n\nq = deque()\ndfs(tree, check, v)\nbfs(tree, bCheck, v, q)\n\nprint(\" \".join(map(str, answer)))\nprint(\" \".join(map(str, bAnswer)))                ",
+      "code_ext": ".py",
+      "folder": "Python/백준/Silver/1260. DFS와 BFS",
+      "analysis": {
+        "problem_summary": "정점 N(1 ≤ N ≤ 1,000)과 간선 M(1 ≤ M ≤ 1,000)으로 이루어진 그래프를 DFS와 BFS로 탐색하는 문제야.",
+        "intended_approach": "이 문제는 인접 리스트와 재귀 함수/큐를 이용해 DFS와 BFS를 구현하는 문제야. 정점 번호가 작은 것부터 방문하도록 간선 목록을 미리 정렬하는 것이 핵심이지.",
+        "approach_match": true,
+        "verdict": "최선",
+        "my_time": "O(N + M log M)",
+        "best_time": "O(N + M log M)",
+        "my_space": "O(N + M)",
+        "best_space": "O(N + M)",
+        "complexity_note": "정점 개수 N과 간선 개수 M에 대해 모든 정점과 간선을 한 번씩 탐색하므로 O(N + M)이고, 간선 정렬에 O(M log M)이 소요돼. 입력 크기(N=1,000, M=10,000)에서 연산 횟수가 매우 적어 0.2초 안에 여유롭게 통과할 수 있어.",
+        "summary": "맞아, 인접 리스트와 덱을 활용해서 정석대로 DFS와 BFS를 잘 구현했어.",
+        "good_points": [
+          "방문 기록을 위한 배열(check, bCheck)을 잘 분리해서 사용했어.",
+          "BFS에서 큐에 넣을 때 미리 방문 처리를 해주어 중복 방문을 깔끔하게 막았어.",
+          "방문 순서 조건을 맞추기 위해 인접 리스트를 미리 정렬한 점이 아주 좋아."
+        ],
+        "comments": [
+          {
+            "title": "전역 변수 사용 줄이기",
+            "body": "answer와 bAnswer를 global로 선언하기보다는 함수 내부에서 리스트를 반환받거나 인자로 전달하는 방식이 코드를 더 깔끔하게 만들어 줘."
+          },
+          {
+            "title": "불필요한 인자 제거",
+            "body": "bfs 함수에서 q를 외부에서 생성해 매번 넘겨주고 있는데, 함수 내부에서 deque()를 새로 만들어 사용하는 편이 더 직관적이야."
+          }
+        ],
+        "weaknesses": [],
+        "better_summary": "",
+        "better_code": ""
+      }
+    }
+  ]
+}
