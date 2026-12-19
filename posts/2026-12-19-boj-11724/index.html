@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3f4ef">
+<title>백준 11724 연결 요소의 개수 · 1juyoung의 알고리즘 노트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="../../"><span class="prompt">&gt;</span> 1juyoung/algo-notes</a>
+    <a class="header-link" href="https://github.com/1juyoung/algorithm" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</header>
+<main class="container post">
+  <a class="back" href="../../">← 목록으로</a>
+  <p class="post-meta">2026-12-19 · 백준 11724 · Silver II</p>
+  <h1>연결 요소의 개수</h1>
+  <p class="summary">1부터 N까지의 정점과 M개의 간선으로 이루어진 무방향 그래프에서 연결 요소의 총 개수를 구하는 문제야.</p>
+  <a class="ext" href="https://acmicpc.net/problem/11724" target="_blank" rel="noopener">문제 보러 가기 ↗</a>
+  <div class="approach"><span class="label">푸는 방법</span><p>이 문제는 DFS나 BFS를 활용한 그래프 탐색으로 푸는 문제야. 모든 정점을 순회하면서 아직 방문하지 않은 정점을 만날 때마다 탐색을 시작하고 카운트를 1씩 늘려가면 돼.</p></div>
+  <section><h2>내 풀이</h2><div class="code-card"><div class="code-head"><span>my solution</span><span>python</span></div><div class="hl"><pre><span></span><code><span class="linenos"> 1</span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="linenos"> 2</span><span class="n">sys</span><span class="o">.</span><span class="n">setrecursionlimit</span><span class="p">(</span><span class="mi">10000</span><span class="p">)</span>
+<span class="linenos"> 3</span><span class="nb">input</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">stdin</span><span class="o">.</span><span class="n">readline</span>
+<span class="linenos"> 4</span>
+<span class="linenos"> 5</span><span class="n">n</span><span class="p">,</span> <span class="n">m</span> <span class="o">=</span> <span class="nb">map</span><span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">input</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">())</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="c1"># 연결 요소의 개수</span>
+<span class="linenos"> 8</span><span class="n">tree</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="linenos"> 9</span><span class="n">check</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="linenos">10</span><span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="linenos">11</span>
+<span class="linenos">12</span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+<span class="linenos">13</span>    <span class="n">tree</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="linenos">14</span>    <span class="n">check</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+<span class="linenos">15</span>
+<span class="linenos">16</span><span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">m</span><span class="p">):</span>
+<span class="linenos">17</span>    <span class="n">g</span><span class="p">,</span> <span class="n">f</span> <span class="o">=</span> <span class="nb">map</span><span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">input</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">())</span>
+<span class="linenos">18</span>    <span class="n">tree</span><span class="p">[</span><span class="n">g</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+<span class="linenos">19</span>    <span class="n">tree</span><span class="p">[</span><span class="n">f</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+<span class="linenos">20</span>    
+<span class="linenos">21</span><span class="k">def</span><span class="w"> </span><span class="nf">dfs</span><span class="p">(</span><span class="n">tree</span><span class="p">,</span> <span class="n">check</span><span class="p">,</span> <span class="n">c</span><span class="p">):</span>
+<span class="linenos">22</span>    <span class="n">check</span><span class="p">[</span><span class="n">c</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="linenos">23</span>
+<span class="linenos">24</span>    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">tree</span><span class="p">[</span><span class="n">c</span><span class="p">]:</span>
+<span class="linenos">25</span>        <span class="k">if</span> <span class="n">check</span><span class="p">[</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">==</span> <span class="kc">False</span><span class="p">:</span>
+<span class="linenos">26</span>            <span class="n">check</span><span class="p">[</span><span class="n">i</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="linenos">27</span>            <span class="n">dfs</span><span class="p">(</span><span class="n">tree</span><span class="p">,</span> <span class="n">check</span><span class="p">,</span> <span class="n">i</span><span class="p">)</span>
+<span class="linenos">28</span>
+<span class="linenos">29</span><span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">check</span><span class="p">):</span>
+<span class="linenos">30</span>    <span class="k">if</span> <span class="n">k</span> <span class="o">==</span> <span class="kc">False</span><span class="p">:</span>
+<span class="linenos">31</span>        <span class="n">dfs</span><span class="p">(</span><span class="n">tree</span><span class="p">,</span> <span class="n">check</span><span class="p">,</span> <span class="n">idx</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="linenos">32</span>        <span class="n">count</span> <span class="o">=</span> <span class="n">count</span> <span class="o">+</span> <span class="mi">1</span>
+<span class="linenos">33</span>        
+<span class="linenos">34</span>            
+<span class="linenos">35</span>
+<span class="linenos">36</span><span class="nb">print</span><span class="p">(</span><span class="n">count</span><span class="p">)</span>
+</code></pre></div>
+</div></section>
+  <section class="judge ok"><div class="judge-head"><h2>내 풀이는?</h2><span class="judge-mark ok">✓ 방향 맞음</span></div><p>맞아, DFS를 이용해 방문하지 않은 노드를 탐색하면서 연결 요소의 개수를 세는 정석적인 방법으로 잘 풀었어.</p></section>
+  <section class="card cx-card">
+    <div class="cx-head"><span class="label">시간 복잡도</span>
+      <span class="badge warn">개선 가능</span></div>
+    <div class="cx-big"><mark>O(N + M)</mark></div>
+    <div class="space"><div><span class="label">내 공간</span><code>O(N + M)</code></div><div><span class="label">최선 공간</span><code>O(N + M)</code></div></div>
+    <p>정점 N개(최대 1,000)와 간선 M개(최대 약 500,000)를 모두 한 번씩 방문하므로 시간 복잡도는 O(N + M)이야. 최악의 경우에도 연산 횟수가 50만 번 내외라 시간 제한(3초) 안에 아주 여유롭게 통과할 수 있어.</p>
+  </section>
+  <div class="two-col"><section><h2>잘한 점</h2><ul class="plus"><li>재귀 깊이 제한(setrecursionlimit)과 빠른 입출력(sys.stdin.readline)을 잊지 않고 적절히 설정했어.</li><li>DFS를 재귀 호출하기 전에 방문 체크를 먼저 해서 불필요한 함수 호출을 줄인 점이 좋아.</li></ul></section><section><h2>코멘트</h2><div class="comment"><strong>정점 번호가 1부터 N까지일 때는 N+1 크기의 리스트를 쓰자</strong><p>딕셔너리와 0-based 리스트를 혼용해서 c - 1, i - 1처럼 인덱스 보정을 매번 하고 있어. 크기가 N+1인 리스트를 만들면 인덱스를 정점 번호 그대로 쓸 수 있어서 실수도 줄고 코드도 훨씬 직관적이야.</p></div><div class="comment"><strong>인접 리스트 표현은 딕셔너리보다 리스트가 유리해</strong><p>정점 번호가 1부터 N까지 연속된 정수일 때는 해시 연산 오버헤드가 있는 딕셔너리 대신 리스트의 리스트(`[[] for _ in range(n + 1)]`)를 쓰는 게 메모리와 속도 면에서 더 좋아.</p></div></section></div>
+  <section><h2>이 문제에서 드러난 약점</h2><div class="card weak-table"><div class="weak-row"><span class="weak-tag">자료구조 선택</span><span>정점 번호가 1부터 N까지 주어질 때 N+1 크기 리스트 대신 딕셔너리와 0-based 리스트를 혼용하여 불필요한 인덱스 변환을 유발했어.</span></div></div></section>
+  <section><h2>더 나은 풀이</h2><p>크기가 N+1인 2차원 리스트와 방문 배열을 사용해 인덱스를 정점 번호와 일치시키면 인덱스 계산 실수를 방지하고 더 직관적인 코드를 작성할 수 있어.</p><div class="code-card"><div class="code-head"><span>better · O(N + M)</span><span>python</span></div><div class="hl"><pre><span></span><code><span class="linenos"> 1</span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="linenos"> 2</span><span class="n">sys</span><span class="o">.</span><span class="n">setrecursionlimit</span><span class="p">(</span><span class="mi">10000</span><span class="p">)</span>
+<span class="linenos"> 3</span><span class="nb">input</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">stdin</span><span class="o">.</span><span class="n">readline</span>
+<span class="linenos"> 4</span>
+<span class="linenos"> 5</span><span class="n">n</span><span class="p">,</span> <span class="n">m</span> <span class="o">=</span> <span class="nb">map</span><span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">input</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">())</span>
+<span class="linenos"> 6</span><span class="n">adj</span> <span class="o">=</span> <span class="p">[[]</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)]</span>
+<span class="linenos"> 7</span><span class="n">visited</span> <span class="o">=</span> <span class="p">[</span><span class="kc">False</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="linenos"> 8</span>
+<span class="linenos"> 9</span><span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">m</span><span class="p">):</span>
+<span class="linenos">10</span>    <span class="n">u</span><span class="p">,</span> <span class="n">v</span> <span class="o">=</span> <span class="nb">map</span><span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">input</span><span class="p">()</span><span class="o">.</span><span class="n">split</span><span class="p">())</span>
+<span class="linenos">11</span>    <span class="n">adj</span><span class="p">[</span><span class="n">u</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+<span class="linenos">12</span>    <span class="n">adj</span><span class="p">[</span><span class="n">v</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+<span class="linenos">13</span>
+<span class="linenos">14</span><span class="k">def</span><span class="w"> </span><span class="nf">dfs</span><span class="p">(</span><span class="n">node</span><span class="p">):</span>
+<span class="linenos">15</span>    <span class="n">visited</span><span class="p">[</span><span class="n">node</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="linenos">16</span>    <span class="k">for</span> <span class="n">nxt</span> <span class="ow">in</span> <span class="n">adj</span><span class="p">[</span><span class="n">node</span><span class="p">]:</span>
+<span class="linenos">17</span>        <span class="k">if</span> <span class="ow">not</span> <span class="n">visited</span><span class="p">[</span><span class="n">nxt</span><span class="p">]:</span>
+<span class="linenos">18</span>            <span class="n">dfs</span><span class="p">(</span><span class="n">nxt</span><span class="p">)</span>
+<span class="linenos">19</span>
+<span class="linenos">20</span><span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="linenos">21</span><span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+<span class="linenos">22</span>    <span class="k">if</span> <span class="ow">not</span> <span class="n">visited</span><span class="p">[</span><span class="n">i</span><span class="p">]:</span>
+<span class="linenos">23</span>        <span class="n">dfs</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="linenos">24</span>        <span class="n">count</span> <span class="o">+=</span> <span class="mi">1</span>
+<span class="linenos">25</span>
+<span class="linenos">26</span><span class="nb">print</span><span class="p">(</span><span class="n">count</span><span class="p">)</span>
+</code></pre></div>
+</div></section>
+</main>
+<footer class="site-footer"><div class="container">매일 자정, 그날 푼 풀이를 자동으로 분석해서 올려요.</div></footer>
+</body>
+</html>
