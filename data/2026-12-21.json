@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-21",
+  "problems": [
+    {
+      "slug": "2026-12-21-boj-2178",
+      "date": "2026-12-21",
+      "title": "미로 탐색",
+      "tier": "Silver I",
+      "number": "2178",
+      "link": "https://acmicpc.net/problem/2178",
+      "site": "백준",
+      "language": "Python",
+      "categories": "너비 우선 탐색, 그래프, 그래프 탐색, 격자 그래프",
+      "performance": "메모리: 16392 KB, 시간: 57 ms, 언어: Python 3",
+      "code": "from collections import deque\n\ndef bfs(road, visited, q, row, col):\n    s = [[0, -1], [0, 1], [1, 0], [-1, 0]] #[행 열]\n\n    q.append([row, col])\n    visited[row][col] = 1\n\n    while len(q) != 0:\n        r, c = q.popleft()\n\n        for i in s:\n            nr = r + i[0]\n            nc = c + i[1]\n\n            if nr >= 0 and nc >= 0 and len(visited) > nr and len(visited[0]) > nc and road[nr][nc] != '0':\n                if visited[nr][nc] == 0:\n                    q.append([nr, nc])\n                    visited[nr][nc] = visited[r][c] + 1\n\n    return visited[-1][-1]\n\nn, m = map(int, input().split())\n\nroad = []\nvisited = []\n\nfor i in range(n):\n    road.append(input().strip())\n    visited.append([])\n\nfor j in visited:\n    for k in range(m):\n        j.append(0)\n\nq = deque()\n\nprint(bfs(road, visited, q, 0, 0))",
+      "code_ext": ".py",
+      "folder": "Python/백준/Silver/2178. 미로 탐색",
+      "analysis": {
+        "problem_summary": "N, M(2 ≤ N, M ≤ 100) 크기의 격자 미로에서 (1, 1)부터 (N, M)까지 이동할 때 지나야 하는 최소 칸 수를 구하는 문제이다.",
+        "intended_approach": "이 문제는 deque를 이용한 BFS(너비 우선 탐색)로 최단 거리를 구하는 격자 그래프 탐색 문제야. 시작점부터 4방향 상하좌우를 확인하면서 처음 방문하는 1인 칸에 거리 값을 1씩 더해나가면 (N, M) 위치에 도달했을 때의 최단 거리를 구할 수 있어.",
+        "approach_match": true,
+        "verdict": "개선 가능",
+        "my_time": "O(N * M)",
+        "best_time": "O(N * M)",
+        "my_space": "O(N * M)",
+        "best_space": "O(N * M)",
+        "complexity_note": "모든 미로의 칸을 최대 한 번씩 방문하므로 시간 복잡도는 O(N * M)이야. N, M이 최대 100이므로 10,000번 내외의 연산만 수행해서 제한시간 내에 여유롭게 통과할 수 있어.",
+        "summary": "맞아, 너도 collections.deque를 활용해서 BFS로 잘 풀었어.",
+        "good_points": [
+          "collections.deque를 사용해서 큐 pop연산을 O(1)로 효율적으로 처리했어.",
+          "visited 배열에 거리를 1씩 늘려서 저장하는 방식으로 최단 거리를 깔끔하게 계산했어."
+        ],
+        "comments": [
+          {
+            "title": "비효율적인 2차원 리스트 초기화",
+            "body": "visited 배열을 빈 리스트에 for문으로 0을 채우는 것보다 리스트 컴프리헨션 `[[0] * m for _ in range(n)]`을 사용하면 코드가 훨씬 직관적이고 깔끔해져."
+          },
+          {
+            "title": "불필요한 함수 인자 전달",
+            "body": "q 변수를 메인에서 생성한 뒤 bfs 함수 인수로 전달할 필요 없이 함수 내부에서 `q = deque([(0, 0)])`처럼 직접 초기화해 사용하는 게 구조상 자연스러워."
+          },
+          {
+            "title": "경계 조건 체크 시 변수 활용",
+            "body": "len(visited), len(visited[0]) 함수를 매번 호출하는 대신 이미 입력받은 n과 m 변수를 사용해서 `0 <= nr < n and 0 <= nc < m`으로 조건식을 작성하는 게 좋아."
+          }
+        ],
+        "weaknesses": [
+          {
+            "tag": "구현 · 시뮬레이션",
+            "reason": "배열 초기화 과정과 BFS 함수 매개변수 구성이 파이썬다운 스타일(Pythonic code)에 비해 조금 장황하게 구현되었어."
+          }
+        ],
+        "better_summary": "리스트 컴프리헨션으로 visited 배열을 한 줄로 만들고, 큐(q)도 BFS 함수 내부에서 바로 생성하여 조건문과 탐색 흐름을 간결하게 정돈할 수 있어.",
+        "better_code": "from collections import deque\nimport sys\n\ndef bfs():\n    input = sys.stdin.read\n    data = input().split()\n    n, m = int(data[0]), int(data[1])\n    road = data[2:]\n    \n    visited = [[0] * m for _ in range(n)]\n    q = deque([(0, 0)])\n    visited[0][0] = 1\n    \n    dr = [-1, 1, 0, 0]\n    dc = [0, 0, -1, 1]\n    \n    while q:\n        r, c = q.popleft()\n        \n        if r == n - 1 and c == m - 1:\n            return visited[r][c]\n            \n        for i in range(4):\n            nr, nc = r + dr[i], c + dc[i]\n            if 0 <= nr < n and 0 <= nc < m:\n                if road[nr][nc] == '1' and visited[nr][nc] == 0:\n                    visited[nr][nc] = visited[r][c] + 1\n                    q.append((nr, nc))\n\nprint(bfs())"
+      }
+    }
+  ]
+}
